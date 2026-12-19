@@ -1,0 +1,15 @@
+name: iOS legacy toolchain (manual)
+on: workflow_dispatch
+jobs:
+  test:
+    # Deliberately opt-in: this project targets Xcode 15.2, not a current hosted Xcode image.
+    runs-on: [self-hosted, macOS, tripmate-xcode15]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          xcodebuild -version
+          chmod +x gradlew
+          ./gradlew :shared:iosX64Test
+          xcodebuild -project iosApp/TripMate.xcodeproj -scheme TripMate -destination 'platform=iOS Simulator,name=iPhone 15,OS=17.2' test CODE_SIGNING_ALLOWED=NO

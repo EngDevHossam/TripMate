@@ -1,0 +1,18 @@
+CREATE TABLE trip_record (
+    id TEXT NOT NULL PRIMARY KEY,
+    payload TEXT NOT NULL
+);
+CREATE TABLE app_pref (
+    key TEXT NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+);
+allTrips:
+SELECT payload FROM trip_record ORDER BY id;
+upsertTrip:
+INSERT OR REPLACE INTO trip_record(id, payload) VALUES (?, ?);
+deleteTrip:
+DELETE FROM trip_record WHERE id = ?;
+pref:
+SELECT value FROM app_pref WHERE key = ?;
+putPref:
+INSERT OR REPLACE INTO app_pref(key, value) VALUES (?, ?);
